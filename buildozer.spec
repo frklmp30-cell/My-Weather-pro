@@ -17,6 +17,7 @@ warn_on_root = 1
 # Internet permission is required for Open-Meteo weather and geocoding APIs.
 android.permissions = INTERNET
 android.api = 35
+android.build_tools_version = 35.0.0
 android.minapi = 23
 android.ndk = 27c
 android.ndk_api = 23
