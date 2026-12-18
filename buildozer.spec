@@ -9,13 +9,6 @@ version = 3.2
 requirements = python3,kivy,requests,arabic-reshaper,python-bidi
 orientation = portrait
 fullscreen = 0
-
-[buildozer]
-log_level = 2
-warn_on_root = 1
-
-[app:android]
-# Internet permission is required for Open-Meteo weather and geocoding APIs.
 android.permissions = INTERNET
 android.api = 35
 android.build_tools_version = 35.0.0
@@ -26,6 +19,13 @@ android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.sdk_path = /usr/local/lib/android/sdk
 android.skip_update = False
+[buildozer]
+log_level = 2
+warn_on_root = 1
 
-[app:python]
+
+# Internet permission is required for Open-Meteo weather and geocoding APIs.
+
+
+
 # Keep default Python-for-Android settings.
