@@ -39,28 +39,29 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       
-      - name: Install Android SDK packages for Buildozer
+      
+      - name: Link Android SDK for Buildozer
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
-          CMD="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 
-          mkdir -p "$SDK/tools/bin"
+          mkdir -p "$HOME/.buildozer/android/platform"
+          rm -rf "$SDK"
+          ln -s "$ANDROID_HOME" "$SDK"
 
-          test -x "$CMD"
+          mkdir -p "$ANDROID_HOME/tools/bin"
 
-          cat > "$SDK/tools/bin/sdkmanager" <<EOF
+          cat > "$ANDROID_HOME/tools/bin/sdkmanager" <<EOF
           #!/bin/bash
-          exec "$CMD" --sdk_root="$SDK" "\$@"
+          exec "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "\$@"
           EOF
 
-          chmod +x "$SDK/tools/bin/sdkmanager"
+          chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
 
-          "$SDK/tools/bin/sdkmanager" --licenses || true
-
-          "$SDK/tools/bin/sdkmanager" \
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
+
             
           
       - name: Build debug APK
