@@ -5,7 +5,7 @@ package.domain = org.weatherpro
 source.dir = .
 source.include_exts = py,kv,png,jpg,jpeg,ttf,otf,txt
 version = 3.2
-requirements = python3==3.13.18,hostpython3==3.13.18,kivy==2.3.1,requests,arabic-reshaper,python-bidi
+requirements = python3==3.13.18,hostpython3==3.13.18,kivy==2.3.1,requests,charset-normalizer==3.3.2,arabic-reshaper,python-bidi
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
