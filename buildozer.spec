@@ -1,4 +1,5 @@
 [app]
+android.skip_update = True
 title = Weather Pro
 package.name = weatherpro
 package.domain = org.weatherpro
