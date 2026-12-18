@@ -25,7 +25,7 @@ android.ndk_api = 23
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.sdk_path = /usr/local/lib/android/sdk
-android.skip_update = True
+android.skip_update = False
 
 [app:python]
 # Keep default Python-for-Android settings.
