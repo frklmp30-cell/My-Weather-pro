@@ -40,7 +40,10 @@ except Exception:
 
 import os
 import threading
-import requests
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
 import traceback
 import unicodedata
 from datetime import datetime
@@ -61,6 +64,18 @@ from kivy.uix.button import Button
 from kivy.uix.textinput import TextInput
 from kivy.uix.widget import Widget
 from kivy.uix.floatlayout import FloatLayout
+
+
+def get_json(url, params, timeout=20):
+    """Fetch a JSON response using only Python's standard library."""
+    query = urllib.parse.urlencode(params)
+    request_url = url + ("&" if "?" in url else "?") + query
+    request = urllib.request.Request(
+        request_url,
+        headers={"User-Agent": "Weather-Pro-Android/3.2"}
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 # ------------------------------------------
@@ -624,20 +639,11 @@ class WeatherProApp(App):
                 "format": "json"
             }
 
-            response = requests.get(
-                url, params=params, timeout=15
-            )
-            response.raise_for_status()
-
-            results = response.json().get("results", [])
+            results = get_json(url, params, timeout=15).get("results", [])
 
             if not results:
                 params["language"] = "en"
-                response = requests.get(
-                    url, params=params, timeout=15
-                )
-                response.raise_for_status()
-                results = response.json().get("results", [])
+                results = get_json(url, params, timeout=15).get("results", [])
 
             if not results:
                 raise Exception("شهر پیدا نشد")
@@ -717,11 +723,7 @@ class WeatherProApp(App):
                 "timezone": "auto"
             }
 
-            response = requests.get(
-                url, params=params, timeout=(10, 30)
-            )
-            response.raise_for_status()
-            data = response.json()
+            data = get_json(url, params, timeout=30)
 
             if not isinstance(data, dict) or "current" not in data:
                 raise ValueError("پاسخ هواشناسی ناقص است یا اطلاعات فعلی ندارد.")
@@ -731,14 +733,18 @@ class WeatherProApp(App):
 
             Clock.schedule_once(lambda dt: self.show_weather(data))
 
-        except requests.exceptions.Timeout:
+        except urllib.error.HTTPError as error:
+            message = f"خطای سرور هواشناسی: HTTP {error.code}"
+            Clock.schedule_once(lambda dt: self.show_error(message))
+        except urllib.error.URLError as error:
+            reason = getattr(error, "reason", error)
+            if isinstance(reason, (TimeoutError,)):
+                message = "زمان اتصال به سرویس هواشناسی تمام شد."
+            else:
+                message = "اتصال به اینترنت یا سرویس هواشناسی برقرار نشد."
+            Clock.schedule_once(lambda dt: self.show_error(message))
+        except TimeoutError:
             message = "زمان اتصال به سرویس هواشناسی تمام شد."
-            Clock.schedule_once(lambda dt: self.show_error(message))
-        except requests.exceptions.ConnectionError:
-            message = "اتصال به اینترنت یا سرویس هواشناسی برقرار نشد."
-            Clock.schedule_once(lambda dt: self.show_error(message))
-        except requests.exceptions.HTTPError as error:
-            message = f"خطای سرور هواشناسی: {error}"
             Clock.schedule_once(lambda dt: self.show_error(message))
         except Exception as error:
             message = str(error)
