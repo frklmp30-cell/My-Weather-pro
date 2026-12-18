@@ -64,10 +64,12 @@ jobs:
 
             
           
+      
       - name: Build debug APK
         run: |
+          export ANDROIDAPI=35
           buildozer -v android debug
-
+          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
