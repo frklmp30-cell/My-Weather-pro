@@ -15,9 +15,9 @@ fullscreen = 0
 # Internet permission for Open-Meteo weather and geocoding APIs.
 android.permissions = INTERNET
 android.api = 35
-android.minapi = 23
+android.minapi = 24
 android.ndk = 27c
-android.ndk_api = 23
+android.ndk_api = 24
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 
